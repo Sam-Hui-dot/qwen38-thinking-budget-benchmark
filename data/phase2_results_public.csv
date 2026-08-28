@@ -1,0 +1,1076 @@
+﻿task_id,repetition,condition,category,model,enable_thinking,thinking_budget,temperature,max_tokens,execution_index,success,latency_ms,prompt_tokens,reasoning_tokens,completion_tokens,total_tokens,cached_tokens,finish_reason,error_type,request_attempts,test_result
+S2,1,B,structured,qwen3.8-27b,True,4096,0,4096,1,True,11740.26,192,628,672,864,0,stop,,1,deterministic JSON rubric pass
+R1,1,C,reasoning,qwen3.8-27b,True,16384,0,4096,2,False,44327.0,332,2203,2729,3061,0,stop,,1,deterministic JSON rubric failure
+C4,1,C,coding,qwen3.8-27b,True,16384,0,4096,3,False,143624.24,116,7348,7655,7771,0,stop,,1,"..F                                                                      [100%]
+================================== FAILURES ===================================
+_________________ test_cursor_cycle_detected_without_refetch __________________
+
+    def test_cursor_cycle_detected_without_refetch():
+        calls=[]
+        def fetch(cursor):
+            calls.append(cursor)
+            return {""items"":[cursor],""next"":""x""} if cursor is None else {""items"":[cursor],""next"":""x""}
+>       with pytest.raises(ValueError): collect(fetch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c4.py:24: Failed
+=========================== short test summary info ===========================
+FAILED test_c4.py::test_cursor_cycle_detected_without_refetch - Failed: DID N...
+1 failed, 2 passed in 0.05s
+"
+R3,1,C,reasoning,qwen3.8-27b,True,16384,0,4096,4,False,50458.06,301,2264,2845,3146,0,stop,,1,"JSON rubric error: JSONDecodeError: Expecting ',' delimiter: line 1 column 2492 (char 2491)"
+C6,1,B,coding,qwen3.8-27b,True,4096,0,4096,5,False,47202.09,171,1898,2634,2805,0,stop,,1,"...F.F...                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_malformed_events_rejected[events2] ___________________
+
+events = [{'amount': 1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': ''}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+___________________ test_malformed_events_rejected[events4] ___________________
+
+events = [{'amount': -1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c6.py::test_malformed_events_rejected[events2] - Failed: DID NOT ...
+FAILED test_c6.py::test_malformed_events_rejected[events4] - Failed: DID NOT ...
+2 failed, 7 passed in 0.05s
+"
+C3,1,A,coding,qwen3.8-27b,False,,0,4096,6,False,8043.67,124,,411,535,0,stop,,1,"F.........                                                               [100%]
+================================== FAILURES ===================================
+_____________________ test_parameterized_shape_and_params _____________________
+
+    def test_parameterized_shape_and_params():
+        sql, params=active_orders_sql([2,31],""2026-01-09"")
+        normalized="" "".join(sql.lower().split())
+        assert re.search(r""select .+ from orders"", normalized)
+>       assert normalized.count(""?"")==3
+E       assert 0 == 3
+E        +  where 0 = <built-in method count of str object at <address>>('?')
+E        +    where <built-in method count of str object at <address>> = ""select * from orders where customer_id in (%s, %s) and created_at >= %s and status != 'cancelled'"".count
+
+test_c3.py:10: AssertionError
+=========================== short test summary info ===========================
+FAILED test_c3.py::test_parameterized_shape_and_params - assert 0 == 3
+1 failed, 9 passed in 0.05s
+"
+S1,1,B,structured,qwen3.8-27b,True,4096,0,4096,7,True,20118.02,460,1039,1092,1552,0,stop,,1,deterministic JSON rubric pass
+R2,2,C,reasoning,qwen3.8-27b,True,16384,0,4096,8,False,131422.68,310,5977,7053,7363,0,stop,,1,deterministic JSON rubric failure
+C5,2,A,coding,qwen3.8-27b,False,,0,4096,9,True,6525.54,121,,394,515,0,stop,,1,".......                                                                  [100%]
+7 passed in 0.03s
+"
+R1,1,B,reasoning,qwen3.8-27b,True,4096,0,4096,10,True,41819.46,358,2027,2437,2795,0,stop,,1,deterministic JSON rubric pass
+R2,2,B,reasoning,qwen3.8-27b,True,4096,0,4096,11,False,67972.58,336,2816,3304,3640,0,stop,,1,deterministic JSON rubric failure
+C2,1,B,coding,qwen3.8-27b,True,4096,0,4096,12,False,37927.06,152,1319,1911,2063,0,stop,,1,".......F.                                                                [100%]
+================================== FAILURES ===================================
+__________________ test_invalid_and_duplicate_inputs[rows6] ___________________
+
+rows = [{'country': 'US', 'email': 'a@x.com'}]
+
+    @pytest.mark.parametrize(""rows"", [
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":True},{""email"":"" A@X.COM "",""country"":""CA"",""subscribed"":False}],
+        [{""email"":""not-an-email"",""country"":""US"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""USA"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""1A"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":""yes""}],
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":1}],
+        [{""email"":""a@x.com"",""country"":""US""}],
+    ])
+    def test_invalid_and_duplicate_inputs(rows):
+>       with pytest.raises(ValueError): normalize_rows(rows)
+                                        ^^^^^^^^^^^^^^^^^^^^
+
+test_c2.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+rows = [{'country': 'US', 'email': 'a@x.com'}]
+
+    def normalize_rows(rows: list[dict]) -> list[dict]:
+        """"""Normalize a list of row mappings.
+    
+        Each row must be a mapping with keys ``email``, ``country``, and
+        ``subscribed``.
+    
+        * **email** – trimmed and lower-cased; must be a valid address and
+          unique (case-insensitive).
+        * **country** – trimmed and upper-cased; must be exactly two letters.
+        * **subscribed** – a bool or the strings ``""true""`` / ``""false""``
+          (case-insensitive).
+    
+        Returns the normalized rows sorted by email.
+    
+        Raises
+        ------
+        ValueError
+            If an email is invalid, a duplicate email is found, the country
+            is not two letters, or the subscribed value cannot be parsed.
+        """"""
+        seen: set[str] = set()
+        normalized: list[dict] = []
+    
+        for row in rows:
+            # --- email ---
+            email = str(row[""email""]).strip().lower()
+            if not _is_valid_email(email):
+                raise ValueError(f""Invalid email: {row['email']!r}"")
+            if email in seen:
+                raise ValueError(f""Duplicate email: {email!r}"")
+            seen.add(email)
+    
+            # --- country ---
+            country = str(row[""country""]).strip().upper()
+            if len(country) != 2 or not country.isalpha():
+                raise ValueError(f""Invalid country: {row['country']!r}"")
+    
+            # --- subscribed ---
+>           subscribed = _parse_subscribed(row[""subscribed""])
+                                           ^^^^^^^^^^^^^^^^^
+E           KeyError: 'subscribed'
+
+importer.py:68: KeyError
+=========================== short test summary info ===========================
+FAILED test_c2.py::test_invalid_and_duplicate_inputs[rows6] - KeyError: 'subs...
+1 failed, 8 passed in 0.05s
+"
+S3,2,B,structured,qwen3.8-27b,True,4096,0,4096,13,True,6903.32,264,341,482,746,0,stop,,1,deterministic JSON rubric pass
+C1,1,A,coding,qwen3.8-27b,False,,0,4096,14,False,4441.76,132,,155,287,0,stop,,1,".....F                                                                   [100%]
+================================== FAILURES ===================================
+_______ test_naive_mixed_and_non_datetime_rejected[2026-01-01-expires3] _______
+
+now = '2026-01-01'
+expires = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+
+    @pytest.mark.parametrize(""now,expires"", [
+        (datetime(2026,1,1), datetime(2026,1,1,tzinfo=timezone.utc)),
+        (datetime(2026,1,1,tzinfo=timezone.utc), datetime(2026,1,1)),
+        (datetime(2026,1,1), datetime(2026,1,1)),
+        (""2026-01-01"", datetime(2026,1,1,tzinfo=timezone.utc)),
+    ])
+    def test_naive_mixed_and_non_datetime_rejected(now, expires):
+>       with pytest.raises(ValueError): is_expired(now, expires)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c1.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+now = '2026-01-01'
+expires_at = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+
+    def is_expired(now: datetime, expires_at: datetime) -> bool:
+        """"""
+        Return True if `now` is at or after `expires_at`.
+    
+        Both arguments must be timezone-aware datetimes.
+        Raises ValueError if either argument is naive (no tzinfo).
+        """"""
+>       if now.tzinfo is None or now.tzinfo.utcoffset(now) is None:
+           ^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'tzinfo'
+
+expiry.py:11: AttributeError
+=========================== short test summary info ===========================
+FAILED test_c1.py::test_naive_mixed_and_non_datetime_rejected[2026-01-01-expires3]
+1 failed, 5 passed in 0.05s
+"
+R3,2,B,reasoning,qwen3.8-27b,True,4096,0,4096,15,False,56697.52,327,1985,2501,2828,0,stop,,1,deterministic JSON rubric failure
+R2,1,B,reasoning,qwen3.8-27b,True,4096,0,4096,16,False,36271.71,336,1105,1561,1897,0,stop,,1,deterministic JSON rubric failure
+C5,2,C,coding,qwen3.8-27b,True,16384,0,4096,17,True,267542.18,119,12362,12682,12801,0,stop,,1,".......                                                                  [100%]
+7 passed in 0.02s
+"
+C2,2,B,coding,qwen3.8-27b,True,4096,0,4096,18,True,27588.63,152,1210,1774,1926,0,stop,,1,".........                                                                [100%]
+9 passed in 0.03s
+"
+C1,1,C,coding,qwen3.8-27b,True,16384,0,4096,19,True,19526.9,130,751,884,1014,0,stop,,1,"......                                                                   [100%]
+6 passed in 0.02s
+"
+R1,2,C,reasoning,qwen3.8-27b,True,16384,0,4096,20,True,37280.85,332,1604,2087,2419,0,stop,,1,deterministic JSON rubric pass
+C6,2,B,coding,qwen3.8-27b,True,4096,0,4096,21,False,27621.15,171,1204,1809,1980,0,stop,,1,"...F.F...                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_malformed_events_rejected[events2] ___________________
+
+events = [{'amount': 1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': ''}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+___________________ test_malformed_events_rejected[events4] ___________________
+
+events = [{'amount': -1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c6.py::test_malformed_events_rejected[events2] - Failed: DID NOT ...
+FAILED test_c6.py::test_malformed_events_rejected[events4] - Failed: DID NOT ...
+2 failed, 7 passed in 0.05s
+"
+C3,1,B,coding,qwen3.8-27b,True,4096,0,4096,22,False,41680.75,148,1622,2134,2282,0,stop,,1," tuple for active orders.
+    
+        Args:
+            customer_ids: A non-empty collection of positive integers.
+            since: An ISO date string (e.g. '2024-01-15').
+    
+        Returns:
+            A tuple of (sql_string, params_tuple).
+    
+        Raises:
+            TypeError: If customer_ids is not a valid collection or contains
+                non-integer values, or if since is not a string.
+            ValueError: If customer_ids is empty, contains non-positive values,
+                or if since is not a valid ISO date.
+        """"""
+        # --- Validate customer_ids ---
+        if isinstance(customer_ids, (str, bytes, bytearray)):
+            raise TypeError(
+                ""customer_ids must be a non-empty collection of positive integers""
+            )
+        if not hasattr(customer_ids, ""__iter__""):
+            raise TypeError(
+                ""customer_ids must be a non-empty collection of positive integers""
+            )
+    
+        ids = list(customer_ids)
+    
+        if len(ids) == 0:
+            raise ValueError(""customer_ids must not be empty"")
+    
+        for cid in ids:
+            if isinstance(cid, bool) or not isinstance(cid, int):
+>               raise TypeError(
+                    f""customer_id must be a positive integer, ""
+                    f""got {type(cid).__name__}""
+                )
+E               TypeError: customer_id must be a positive integer, got float
+
+query.py:39: TypeError
+____________________ test_all_invalid_inputs[ids7-since7] _____________________
+
+ids = [1], since = datetime.date(2026, 1, 1)
+
+    @pytest.mark.parametrize(""ids,since"", [([],""2026-01-01""),([0],""2026-01-01""),([-1],""2026-01-01""),([True],""2026-01-01""),([1.5],""2026-01-01""),([1],""bad""),([1],""2026-02-30""),([1],date(2026,1,1)),(""1"",""2026-01-01"")])
+    def test_all_invalid_inputs(ids, since):
+>       with pytest.raises(ValueError): active_orders_sql(ids, since)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c3.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+customer_ids = [1], since = datetime.date(2026, 1, 1)
+
+    def active_orders_sql(customer_ids, since):
+        """"""Return a parameterized SQL string and parameter tuple for active orders.
+    
+        Args:
+            customer_ids: A non-empty collection of positive integers.
+            since: An ISO date string (e.g. '2024-01-15').
+    
+        Returns:
+            A tuple of (sql_string, params_tuple).
+    
+        Raises:
+            TypeError: If customer_ids is not a valid collection or contains
+                non-integer values, or if since is not a string.
+            ValueError: If customer_ids is empty, contains non-positive values,
+                or if since is not a valid ISO date.
+        """"""
+        # --- Validate customer_ids ---
+        if isinstance(customer_ids, (str, bytes, bytearray)):
+            raise TypeError(
+                ""customer_ids must be a non-empty collection of positive integers""
+            )
+        if not hasattr(customer_ids, ""__iter__""):
+            raise TypeError(
+                ""customer_ids must be a non-empty collection of positive integers""
+            )
+    
+        ids = list(customer_ids)
+    
+        if len(ids) == 0:
+            raise ValueError(""customer_ids must not be empty"")
+    
+        for cid in ids:
+            if isinstance(cid, bool) or not isinstance(cid, int):
+                raise TypeError(
+                    f""customer_id must be a positive integer, ""
+                    f""got {type(cid).__name__}""
+                )
+            if cid <= 0:
+                raise ValueError(f""customer_id must be positive, got {cid}"")
+    
+        # --- Validate since ---
+        if not isinstance(since, str):
+>           raise TypeError(""since must be an ISO date string"")
+E           TypeError: since must be an ISO date string
+
+query.py:48: TypeError
+____________________ test_all_invalid_inputs[1-2026-01-01] ____________________
+
+ids = '1', since = '2026-01-01'
+
+    @pytest.mark.parametrize(""ids,since"", [([],""2026-01-01""),([0],""2026-01-01""),([-1],""2026-01-01""),([True],""2026-01-01""),([1.5],""2026-01-01""),([1],""bad""),([1],""2026-02-30""),([1],date(2026,1,1)),(""1"",""2026-01-01"")])
+    def test_all_invalid_inputs(ids, since):
+>       with pytest.raises(ValueError): active_orders_sql(ids, since)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c3.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+customer_ids = '1', since = '2026-01-01'
+
+    def active_orders_sql(customer_ids, since):
+        """"""Return a parameterized SQL string and parameter tuple for active orders.
+    
+        Args:
+            customer_ids: A non-empty collection of positive integers.
+            since: An ISO date string (e.g. '2024-01-15').
+    
+        Returns:
+            A tuple of (sql_string, params_tuple).
+    
+        Raises:
+            TypeError: If customer_ids is not a valid collection or contains
+                non-integer values, or if since is not a string.
+            ValueError: If customer_ids is empty, contains non-positive values,
+                or if since is not a valid ISO date.
+        """"""
+        # --- Validate customer_ids ---
+        if isinstance(customer_ids, (str, bytes, bytearray)):
+>           raise TypeError(
+                ""customer_ids must be a non-empty collection of positive integers""
+            )
+E           TypeError: customer_ids must be a non-empty collection of positive integers
+
+query.py:24: TypeError
+=========================== short test summary info ===========================
+FAILED test_c3.py::test_all_invalid_inputs[ids3-2026-01-01] - TypeError: cust...
+FAILED test_c3.py::test_all_invalid_inputs[ids4-2026-01-01] - TypeError: cust...
+FAILED test_c3.py::test_all_invalid_inputs[ids7-since7] - TypeError: since mu...
+FAILED test_c3.py::test_all_invalid_inputs[1-2026-01-01] - TypeError: custome...
+4 failed, 6 passed in 0.06s
+"
+S3,1,C,structured,qwen3.8-27b,True,16384,0,4096,23,True,16201.36,238,712,853,1091,0,stop,,1,deterministic JSON rubric pass
+S1,2,C,structured,qwen3.8-27b,True,16384,0,4096,24,True,15044.14,434,920,974,1408,0,stop,,1,deterministic JSON rubric pass
+C3,2,C,coding,qwen3.8-27b,True,16384,0,4096,25,False,151356.24,122,7213,7759,7881,0,stop,,1,"F.......F.                                                               [100%]
+================================== FAILURES ===================================
+_____________________ test_parameterized_shape_and_params _____________________
+
+    def test_parameterized_shape_and_params():
+        sql, params=active_orders_sql([2,31],""2026-01-09"")
+        normalized="" "".join(sql.lower().split())
+        assert re.search(r""select .+ from orders"", normalized)
+>       assert normalized.count(""?"")==3
+E       assert 0 == 3
+E        +  where 0 = <built-in method count of str object at <address>>('?')
+E        +    where <built-in method count of str object at <address>> = ""select * from orders where customer_id in (%s, %s) and created_at >= %s and status != 'cancelled'"".count
+
+test_c3.py:10: AssertionError
+____________________ test_all_invalid_inputs[ids7-since7] _____________________
+
+ids = [1], since = datetime.date(2026, 1, 1)
+
+    @pytest.mark.parametrize(""ids,since"", [([],""2026-01-01""),([0],""2026-01-01""),([-1],""2026-01-01""),([True],""2026-01-01""),([1.5],""2026-01-01""),([1],""bad""),([1],""2026-02-30""),([1],date(2026,1,1)),(""1"",""2026-01-01"")])
+    def test_all_invalid_inputs(ids, since):
+>       with pytest.raises(ValueError): active_orders_sql(ids, since)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c3.py:19: Failed
+=========================== short test summary info ===========================
+FAILED test_c3.py::test_parameterized_shape_and_params - assert 0 == 3
+FAILED test_c3.py::test_all_invalid_inputs[ids7-since7] - Failed: DID NOT RAI...
+2 failed, 8 passed in 0.05s
+"
+S3,2,C,structured,qwen3.8-27b,True,16384,0,4096,26,True,21296.47,238,993,1134,1372,0,stop,,1,deterministic JSON rubric pass
+R3,2,C,reasoning,qwen3.8-27b,True,16384,0,4096,27,False,71408.89,301,3211,3738,4039,0,stop,,1,deterministic JSON rubric failure
+S2,2,C,structured,qwen3.8-27b,True,16384,0,4096,28,True,16431.38,166,880,924,1090,0,stop,,1,deterministic JSON rubric pass
+C4,2,B,coding,qwen3.8-27b,True,4096,0,4096,29,False,25112.3,142,1269,1418,1560,0,stop,,1,"FFF                                                                      [100%]
+================================== FAILURES ===================================
+___________________ test_two_retries_then_success_and_order ___________________
+
+    def test_two_retries_then_success_and_order():
+        attempts={None:0,""b"":0}
+        def fetch(cursor):
+            attempts[cursor]+=1
+            if cursor is None and attempts[cursor] < 3: raise TimeoutError()
+            return {""items"":[""a1"",""a2""],""next"":""b""} if cursor is None else {""items"":[""b1""],""next"":None}
+>       assert collect(fetch)==[""a1"",""a2"",""b1""]
+E       AssertionError: assert [] == ['a1', 'a2', 'b1']
+E         
+E         Right contains 3 more items, first extra item: 'a1'
+E         Use -v to get more diff
+
+test_c4.py:10: AssertionError
+________________ test_retry_exhaustion_is_three_total_attempts ________________
+
+    def test_retry_exhaustion_is_three_total_attempts():
+        calls=[]
+        def fetch(cursor): calls.append(cursor); raise TimeoutError()
+>       with pytest.raises(RuntimeError): collect(fetch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+test_c4.py:16: Failed
+_________________ test_cursor_cycle_detected_without_refetch __________________
+
+    def test_cursor_cycle_detected_without_refetch():
+        calls=[]
+        def fetch(cursor):
+            calls.append(cursor)
+            return {""items"":[cursor],""next"":""x""} if cursor is None else {""items"":[cursor],""next"":""x""}
+>       with pytest.raises(ValueError): collect(fetch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c4.py:24: Failed
+=========================== short test summary info ===========================
+FAILED test_c4.py::test_two_retries_then_success_and_order - AssertionError: ...
+FAILED test_c4.py::test_retry_exhaustion_is_three_total_attempts - Failed: DI...
+FAILED test_c4.py::test_cursor_cycle_detected_without_refetch - Failed: DID N...
+3 failed in 0.05s
+"
+S3,1,A,structured,qwen3.8-27b,False,,0,4096,30,True,2491.55,240,,138,378,0,stop,,1,deterministic JSON rubric pass
+C6,2,A,coding,qwen3.8-27b,False,,0,4096,31,False,19358.34,147,,841,988,0,stop,,1,".....F...                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_malformed_events_rejected[events4] ___________________
+
+events = [{'amount': -1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c6.py::test_malformed_events_rejected[events4] - Failed: DID NOT ...
+1 failed, 8 passed in 0.05s
+"
+S3,1,B,structured,qwen3.8-27b,True,4096,0,4096,32,True,10213.58,264,367,508,772,0,stop,,1,deterministic JSON rubric pass
+C1,1,B,coding,qwen3.8-27b,True,4096,0,4096,33,True,14668.57,156,529,705,861,0,stop,,1,"......                                                                   [100%]
+6 passed in 0.02s
+"
+C2,2,C,coding,qwen3.8-27b,True,16384,0,4096,34,True,245666.41,126,11439,12126,12252,0,stop,,1,".........                                                                [100%]
+9 passed in 0.03s
+"
+S1,2,A,structured,qwen3.8-27b,False,,0,4096,35,False,1573.53,436,,59,495,0,stop,,1,deterministic JSON rubric failure
+S1,1,A,structured,qwen3.8-27b,False,,0,4096,36,False,1951.88,436,,59,495,0,stop,,1,deterministic JSON rubric failure
+C4,2,A,coding,qwen3.8-27b,False,,0,4096,37,False,7574.43,118,,424,542,0,stop,,1,"..F                                                                      [100%]
+================================== FAILURES ===================================
+_________________ test_cursor_cycle_detected_without_refetch __________________
+
+    def test_cursor_cycle_detected_without_refetch():
+        calls=[]
+        def fetch(cursor):
+            calls.append(cursor)
+            return {""items"":[cursor],""next"":""x""} if cursor is None else {""items"":[cursor],""next"":""x""}
+>       with pytest.raises(ValueError): collect(fetch)
+                                        ^^^^^^^^^^^^^^
+
+test_c4.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fetch = <function test_cursor_cycle_detected_without_refetch.<locals>.fetch at <address>>
+
+    def collect(fetch):
+        """"""
+        Collect all items from a paginated API using the provided fetch function.
+    
+        Args:
+            fetch: A callable that takes a cursor (str or None) and returns a dict
+                   with 'items' (list) and 'next' (str or None).
+    
+        Returns:
+            A list of all items in order.
+    
+        Raises:
+            RuntimeError: If a transient TimeoutError persists after retries,
+                          or if a cursor cycle is detected.
+        """"""
+        seen_cursors = set()
+        all_items = []
+        cursor = None
+    
+        while True:
+            # Detect cursor cycles
+            if cursor is not None and cursor in seen_cursors:
+>               raise RuntimeError(f""Cursor cycle detected: {cursor}"")
+E               RuntimeError: Cursor cycle detected: x
+
+pager.py:23: RuntimeError
+=========================== short test summary info ===========================
+FAILED test_c4.py::test_cursor_cycle_detected_without_refetch - RuntimeError:...
+1 failed, 2 passed in 0.05s
+"
+C4,1,B,coding,qwen3.8-27b,True,4096,0,4096,38,False,17341.6,142,865,1105,1247,0,stop,,1,"..F                                                                      [100%]
+================================== FAILURES ===================================
+_________________ test_cursor_cycle_detected_without_refetch __________________
+
+    def test_cursor_cycle_detected_without_refetch():
+        calls=[]
+        def fetch(cursor):
+            calls.append(cursor)
+            return {""items"":[cursor],""next"":""x""} if cursor is None else {""items"":[cursor],""next"":""x""}
+>       with pytest.raises(ValueError): collect(fetch)
+                                        ^^^^^^^^^^^^^^
+
+test_c4.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fetch = <function test_cursor_cycle_detected_without_refetch.<locals>.fetch at <address>>
+
+    def collect(fetch):
+        """"""Collect all items from a paginated API.
+    
+        Args:
+            fetch: callable(cursor) -> {'items': list, 'next': str | None}
+    
+        Returns:
+            list of all items in order.
+    
+        Raises:
+            RuntimeError: if a cursor cycle is detected or if transient
+                          TimeoutErrors are exhausted after retries.
+        """"""
+        items = []
+        cursor = None
+        seen = set()
+    
+        while True:
+            if cursor in seen:
+>               raise RuntimeError(f""Cursor cycle detected: {cursor!r}"")
+E               RuntimeError: Cursor cycle detected: 'x'
+
+pager.py:20: RuntimeError
+=========================== short test summary info ===========================
+FAILED test_c4.py::test_cursor_cycle_detected_without_refetch - RuntimeError:...
+1 failed, 2 passed in 0.04s
+"
+C6,1,A,coding,qwen3.8-27b,False,,0,4096,39,False,15781.22,147,,1054,1201,0,stop,,1,"..FF.F...                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_malformed_events_rejected[events1] ___________________
+
+events = [{'amount': 1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00+00:00', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+___________________ test_malformed_events_rejected[events2] ___________________
+
+events = [{'amount': 1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': ''}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+___________________ test_malformed_events_rejected[events4] ___________________
+
+events = [{'amount': -1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c6.py::test_malformed_events_rejected[events1] - Failed: DID NOT ...
+FAILED test_c6.py::test_malformed_events_rejected[events2] - Failed: DID NOT ...
+FAILED test_c6.py::test_malformed_events_rejected[events4] - Failed: DID NOT ...
+3 failed, 6 passed in 0.05s
+"
+C1,2,A,coding,qwen3.8-27b,False,,0,4096,40,False,3912.81,132,,155,287,0,stop,,1,".....F                                                                   [100%]
+================================== FAILURES ===================================
+_______ test_naive_mixed_and_non_datetime_rejected[2026-01-01-expires3] _______
+
+now = '2026-01-01'
+expires = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+
+    @pytest.mark.parametrize(""now,expires"", [
+        (datetime(2026,1,1), datetime(2026,1,1,tzinfo=timezone.utc)),
+        (datetime(2026,1,1,tzinfo=timezone.utc), datetime(2026,1,1)),
+        (datetime(2026,1,1), datetime(2026,1,1)),
+        (""2026-01-01"", datetime(2026,1,1,tzinfo=timezone.utc)),
+    ])
+    def test_naive_mixed_and_non_datetime_rejected(now, expires):
+>       with pytest.raises(ValueError): is_expired(now, expires)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c1.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+now = '2026-01-01'
+expires_at = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+
+    def is_expired(now: datetime, expires_at: datetime) -> bool:
+        """"""
+        Return True if `now` is at or after `expires_at`.
+    
+        Both arguments must be timezone-aware datetimes.
+        Raises ValueError if either argument is naive (no tzinfo).
+        """"""
+>       if now.tzinfo is None or now.tzinfo.utcoffset(now) is None:
+           ^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'tzinfo'
+
+expiry.py:11: AttributeError
+=========================== short test summary info ===========================
+FAILED test_c1.py::test_naive_mixed_and_non_datetime_rejected[2026-01-01-expires3]
+1 failed, 5 passed in 0.04s
+"
+R3,2,A,reasoning,qwen3.8-27b,False,,0,4096,41,False,11076.14,303,,671,974,0,stop,,1,deterministic JSON rubric failure
+C2,1,C,coding,qwen3.8-27b,True,16384,0,4096,42,True,238674.95,126,11555,12103,12229,0,stop,,1,".........                                                                [100%]
+9 passed in 0.03s
+"
+C4,1,A,coding,qwen3.8-27b,False,,0,4096,43,False,6846.43,118,,424,542,0,stop,,1,"..F                                                                      [100%]
+================================== FAILURES ===================================
+_________________ test_cursor_cycle_detected_without_refetch __________________
+
+    def test_cursor_cycle_detected_without_refetch():
+        calls=[]
+        def fetch(cursor):
+            calls.append(cursor)
+            return {""items"":[cursor],""next"":""x""} if cursor is None else {""items"":[cursor],""next"":""x""}
+>       with pytest.raises(ValueError): collect(fetch)
+                                        ^^^^^^^^^^^^^^
+
+test_c4.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fetch = <function test_cursor_cycle_detected_without_refetch.<locals>.fetch at <address>>
+
+    def collect(fetch):
+        """"""
+        Collect all items from a paginated API using the provided fetch function.
+    
+        Args:
+            fetch: A callable that takes a cursor (str or None) and returns a dict
+                   with 'items' (list) and 'next' (str or None).
+    
+        Returns:
+            A list of all items in order.
+    
+        Raises:
+            RuntimeError: If a transient TimeoutError persists after retries,
+                          or if a cursor cycle is detected.
+        """"""
+        seen_cursors = set()
+        all_items = []
+        cursor = None
+    
+        while True:
+            # Detect cursor cycles
+            if cursor is not None and cursor in seen_cursors:
+>               raise RuntimeError(f""Cursor cycle detected: {cursor}"")
+E               RuntimeError: Cursor cycle detected: x
+
+pager.py:23: RuntimeError
+=========================== short test summary info ===========================
+FAILED test_c4.py::test_cursor_cycle_detected_without_refetch - RuntimeError:...
+1 failed, 2 passed in 0.04s
+"
+C3,1,C,coding,qwen3.8-27b,True,16384,0,4096,44,True,232286.63,122,10435,11091,11213,0,stop,,1,"..........                                                               [100%]
+10 passed in 0.03s
+"
+R3,1,B,reasoning,qwen3.8-27b,True,4096,0,4096,45,False,19323.33,327,634,1131,1458,0,stop,,1,deterministic JSON rubric failure
+C3,2,B,coding,qwen3.8-27b,True,4096,0,4096,46,False,23100.96,148,985,1418,1566,0,stop,,1,"026-01-01] ___________________
+
+ids = [1.5], since = '2026-01-01'
+
+    @pytest.mark.parametrize(""ids,since"", [([],""2026-01-01""),([0],""2026-01-01""),([-1],""2026-01-01""),([True],""2026-01-01""),([1.5],""2026-01-01""),([1],""bad""),([1],""2026-02-30""),([1],date(2026,1,1)),(""1"",""2026-01-01"")])
+    def test_all_invalid_inputs(ids, since):
+>       with pytest.raises(ValueError): active_orders_sql(ids, since)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c3.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+customer_ids = [1.5], since = '2026-01-01'
+
+    def active_orders_sql(customer_ids, since):
+        """"""Return a parameterized SQL string and parameter tuple for active orders.
+    
+        Args:
+            customer_ids: Non-empty list or tuple of positive integers.
+            since: ISO date string in YYYY-MM-DD format.
+    
+        Returns:
+            A tuple of (sql_string, params_tuple).
+    
+        Raises:
+            TypeError: If customer_ids is not a list/tuple, contains non-int values,
+                       or since is not a string.
+            ValueError: If customer_ids is empty, contains non-positive integers,
+                        or since is not a valid ISO date.
+        """"""
+        # Validate customer_ids
+        if not isinstance(customer_ids, (list, tuple)):
+            raise TypeError(""customer_ids must be a list or tuple of positive integers"")
+        if len(customer_ids) == 0:
+            raise ValueError(""customer_ids must be non-empty"")
+        for cid in customer_ids:
+            if isinstance(cid, bool) or not isinstance(cid, int):
+>               raise TypeError(""all customer_ids must be positive integers"")
+E               TypeError: all customer_ids must be positive integers
+
+query.py:27: TypeError
+____________________ test_all_invalid_inputs[ids7-since7] _____________________
+
+ids = [1], since = datetime.date(2026, 1, 1)
+
+    @pytest.mark.parametrize(""ids,since"", [([],""2026-01-01""),([0],""2026-01-01""),([-1],""2026-01-01""),([True],""2026-01-01""),([1.5],""2026-01-01""),([1],""bad""),([1],""2026-02-30""),([1],date(2026,1,1)),(""1"",""2026-01-01"")])
+    def test_all_invalid_inputs(ids, since):
+>       with pytest.raises(ValueError): active_orders_sql(ids, since)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c3.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+customer_ids = [1], since = datetime.date(2026, 1, 1)
+
+    def active_orders_sql(customer_ids, since):
+        """"""Return a parameterized SQL string and parameter tuple for active orders.
+    
+        Args:
+            customer_ids: Non-empty list or tuple of positive integers.
+            since: ISO date string in YYYY-MM-DD format.
+    
+        Returns:
+            A tuple of (sql_string, params_tuple).
+    
+        Raises:
+            TypeError: If customer_ids is not a list/tuple, contains non-int values,
+                       or since is not a string.
+            ValueError: If customer_ids is empty, contains non-positive integers,
+                        or since is not a valid ISO date.
+        """"""
+        # Validate customer_ids
+        if not isinstance(customer_ids, (list, tuple)):
+            raise TypeError(""customer_ids must be a list or tuple of positive integers"")
+        if len(customer_ids) == 0:
+            raise ValueError(""customer_ids must be non-empty"")
+        for cid in customer_ids:
+            if isinstance(cid, bool) or not isinstance(cid, int):
+                raise TypeError(""all customer_ids must be positive integers"")
+            if cid <= 0:
+                raise ValueError(""all customer_ids must be positive integers"")
+    
+        # Validate since as ISO date string
+        if not isinstance(since, str):
+>           raise TypeError(""since must be an ISO date string (YYYY-MM-DD)"")
+E           TypeError: since must be an ISO date string (YYYY-MM-DD)
+
+query.py:33: TypeError
+____________________ test_all_invalid_inputs[1-2026-01-01] ____________________
+
+ids = '1', since = '2026-01-01'
+
+    @pytest.mark.parametrize(""ids,since"", [([],""2026-01-01""),([0],""2026-01-01""),([-1],""2026-01-01""),([True],""2026-01-01""),([1.5],""2026-01-01""),([1],""bad""),([1],""2026-02-30""),([1],date(2026,1,1)),(""1"",""2026-01-01"")])
+    def test_all_invalid_inputs(ids, since):
+>       with pytest.raises(ValueError): active_orders_sql(ids, since)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c3.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+customer_ids = '1', since = '2026-01-01'
+
+    def active_orders_sql(customer_ids, since):
+        """"""Return a parameterized SQL string and parameter tuple for active orders.
+    
+        Args:
+            customer_ids: Non-empty list or tuple of positive integers.
+            since: ISO date string in YYYY-MM-DD format.
+    
+        Returns:
+            A tuple of (sql_string, params_tuple).
+    
+        Raises:
+            TypeError: If customer_ids is not a list/tuple, contains non-int values,
+                       or since is not a string.
+            ValueError: If customer_ids is empty, contains non-positive integers,
+                        or since is not a valid ISO date.
+        """"""
+        # Validate customer_ids
+        if not isinstance(customer_ids, (list, tuple)):
+>           raise TypeError(""customer_ids must be a list or tuple of positive integers"")
+E           TypeError: customer_ids must be a list or tuple of positive integers
+
+query.py:22: TypeError
+=========================== short test summary info ===========================
+FAILED test_c3.py::test_all_invalid_inputs[ids3-2026-01-01] - TypeError: all ...
+FAILED test_c3.py::test_all_invalid_inputs[ids4-2026-01-01] - TypeError: all ...
+FAILED test_c3.py::test_all_invalid_inputs[ids7-since7] - TypeError: since mu...
+FAILED test_c3.py::test_all_invalid_inputs[1-2026-01-01] - TypeError: custome...
+4 failed, 6 passed in 0.06s
+"
+S2,2,A,structured,qwen3.8-27b,False,,0,4096,47,True,1184.37,168,,55,223,0,stop,,1,deterministic JSON rubric pass
+C5,2,B,coding,qwen3.8-27b,True,4096,0,4096,48,False,17665.76,145,754,933,1078,0,stop,,1,"....F..                                                                  [100%]
+================================== FAILURES ===================================
+_________________ test_invalid_batch_is_atomic[adjustments3] __________________
+
+adjustments = [{'sku': 'a'}]
+
+    @pytest.mark.parametrize(""adjustments"", [[{""sku"":""x"",""delta"":1}],[{""sku"":""a"",""delta"":True}],[{""sku"":""a"",""delta"":""1""}],[{""sku"":""a""}], [{""sku"":""a"",""delta"":-4},{""sku"":""a"",""delta"":5}]])
+    def test_invalid_batch_is_atomic(adjustments):
+        stock={""a"":3}; before=copy.deepcopy(stock)
+>       with pytest.raises(ValueError): apply_adjustments(stock,adjustments)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c5.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+stock = {'a': 3}, adjustments = [{'sku': 'a'}]
+
+    def apply_adjustments(stock, adjustments):
+        result = dict(stock)
+        for adj in adjustments:
+            sku = adj[""sku""]
+>           delta = adj[""delta""]
+                    ^^^^^^^^^^^^
+E           KeyError: 'delta'
+
+inventory.py:5: KeyError
+=========================== short test summary info ===========================
+FAILED test_c5.py::test_invalid_batch_is_atomic[adjustments3] - KeyError: 'de...
+1 failed, 6 passed in 0.04s
+"
+R1,2,B,reasoning,qwen3.8-27b,True,4096,0,4096,49,False,39780.18,358,1826,2300,2658,0,stop,,1,deterministic JSON rubric failure
+C2,1,A,coding,qwen3.8-27b,False,,0,4096,50,False,6542.46,128,,446,574,0,stop,,1,".......F.                                                                [100%]
+================================== FAILURES ===================================
+__________________ test_invalid_and_duplicate_inputs[rows6] ___________________
+
+rows = [{'country': 'US', 'email': 'a@x.com'}]
+
+    @pytest.mark.parametrize(""rows"", [
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":True},{""email"":"" A@X.COM "",""country"":""CA"",""subscribed"":False}],
+        [{""email"":""not-an-email"",""country"":""US"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""USA"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""1A"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":""yes""}],
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":1}],
+        [{""email"":""a@x.com"",""country"":""US""}],
+    ])
+    def test_invalid_and_duplicate_inputs(rows):
+>       with pytest.raises(ValueError): normalize_rows(rows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c2.py:21: Failed
+=========================== short test summary info ===========================
+FAILED test_c2.py::test_invalid_and_duplicate_inputs[rows6] - Failed: DID NOT...
+1 failed, 8 passed in 0.05s
+"
+R2,2,A,reasoning,qwen3.8-27b,False,,0,4096,51,False,11080.83,312,,672,984,0,stop,,1,deterministic JSON rubric failure
+S2,1,A,structured,qwen3.8-27b,False,,0,4096,52,True,1324.48,168,,41,209,0,stop,,1,deterministic JSON rubric pass
+C3,2,A,coding,qwen3.8-27b,False,,0,4096,53,False,6756.43,124,,413,537,0,stop,,1,"F.........                                                               [100%]
+================================== FAILURES ===================================
+_____________________ test_parameterized_shape_and_params _____________________
+
+    def test_parameterized_shape_and_params():
+        sql, params=active_orders_sql([2,31],""2026-01-09"")
+        normalized="" "".join(sql.lower().split())
+        assert re.search(r""select .+ from orders"", normalized)
+>       assert normalized.count(""?"")==3
+E       assert 0 == 3
+E        +  where 0 = <built-in method count of str object at <address>>('?')
+E        +    where <built-in method count of str object at <address>> = ""select * from orders where customer_id in (%s, %s) and created_at >= %s and status != 'cancelled'"".count
+
+test_c3.py:10: AssertionError
+=========================== short test summary info ===========================
+FAILED test_c3.py::test_parameterized_shape_and_params - assert 0 == 3
+1 failed, 9 passed in 0.05s
+"
+S1,2,B,structured,qwen3.8-27b,True,4096,0,4096,54,True,12515.24,460,865,919,1379,0,stop,,1,deterministic JSON rubric pass
+R3,1,A,reasoning,qwen3.8-27b,False,,0,4096,55,False,12691.56,303,,698,1001,0,stop,,1,deterministic JSON rubric failure
+C1,2,C,coding,qwen3.8-27b,True,16384,0,4096,56,True,16890.72,130,659,822,952,0,stop,,1,"......                                                                   [100%]
+6 passed in 0.02s
+"
+S2,1,C,structured,qwen3.8-27b,True,16384,0,4096,57,True,15618.05,166,952,996,1162,0,stop,,1,deterministic JSON rubric pass
+R1,2,A,reasoning,qwen3.8-27b,False,,0,4096,58,False,9845.57,334,,598,932,0,stop,,1,deterministic JSON rubric failure
+S3,2,A,structured,qwen3.8-27b,False,,0,4096,59,True,4683.61,240,,227,467,0,stop,,1,deterministic JSON rubric pass
+C2,2,A,coding,qwen3.8-27b,False,,0,4096,60,False,8192.12,128,,452,580,0,stop,,1,".......F.                                                                [100%]
+================================== FAILURES ===================================
+__________________ test_invalid_and_duplicate_inputs[rows6] ___________________
+
+rows = [{'country': 'US', 'email': 'a@x.com'}]
+
+    @pytest.mark.parametrize(""rows"", [
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":True},{""email"":"" A@X.COM "",""country"":""CA"",""subscribed"":False}],
+        [{""email"":""not-an-email"",""country"":""US"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""USA"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""1A"",""subscribed"":True}],
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":""yes""}],
+        [{""email"":""a@x.com"",""country"":""US"",""subscribed"":1}],
+        [{""email"":""a@x.com"",""country"":""US""}],
+    ])
+    def test_invalid_and_duplicate_inputs(rows):
+>       with pytest.raises(ValueError): normalize_rows(rows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c2.py:21: Failed
+=========================== short test summary info ===========================
+FAILED test_c2.py::test_invalid_and_duplicate_inputs[rows6] - Failed: DID NOT...
+1 failed, 8 passed in 0.05s
+"
+R1,1,A,reasoning,qwen3.8-27b,False,,0,4096,61,False,8948.91,334,,589,923,0,stop,,1,deterministic JSON rubric failure
+C4,2,C,coding,qwen3.8-27b,True,16384,0,4096,62,True,327795.24,116,14627,14989,15105,0,stop,,1,"...                                                                      [100%]
+3 passed in 0.02s
+"
+C5,1,A,coding,qwen3.8-27b,False,,0,4096,63,True,7482.29,121,,395,516,0,stop,,1,".......                                                                  [100%]
+7 passed in 0.02s
+"
+C6,1,C,coding,qwen3.8-27b,True,16384,0,4096,64,False,321129.5,145,16384,17138,17283,0,stop,,1,".....F...                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_malformed_events_rejected[events4] ___________________
+
+events = [{'amount': -1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c6.py::test_malformed_events_rejected[events4] - Failed: DID NOT ...
+1 failed, 8 passed in 0.04s
+"
+S2,2,B,structured,qwen3.8-27b,True,4096,0,4096,65,True,11327.79,192,751,795,987,0,stop,,1,deterministic JSON rubric pass
+C1,2,B,coding,qwen3.8-27b,True,4096,0,4096,66,False,9380.17,156,476,625,781,0,stop,,1,".....F                                                                   [100%]
+================================== FAILURES ===================================
+_______ test_naive_mixed_and_non_datetime_rejected[2026-01-01-expires3] _______
+
+now = '2026-01-01'
+expires = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+
+    @pytest.mark.parametrize(""now,expires"", [
+        (datetime(2026,1,1), datetime(2026,1,1,tzinfo=timezone.utc)),
+        (datetime(2026,1,1,tzinfo=timezone.utc), datetime(2026,1,1)),
+        (datetime(2026,1,1), datetime(2026,1,1)),
+        (""2026-01-01"", datetime(2026,1,1,tzinfo=timezone.utc)),
+    ])
+    def test_naive_mixed_and_non_datetime_rejected(now, expires):
+>       with pytest.raises(ValueError): is_expired(now, expires)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c1.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+now = '2026-01-01'
+expires_at = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+
+    def is_expired(now: datetime, expires_at: datetime) -> bool:
+        """"""Return True if now is at or after expires_at.
+    
+        Both arguments must be timezone-aware datetimes.
+        Raises ValueError if either argument is naive.
+        """"""
+>       if now.tzinfo is None or now.tzinfo.utcoffset(now) is None:
+           ^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'tzinfo'
+
+expiry.py:10: AttributeError
+=========================== short test summary info ===========================
+FAILED test_c1.py::test_naive_mixed_and_non_datetime_rejected[2026-01-01-expires3]
+1 failed, 5 passed in 0.04s
+"
+C5,1,C,coding,qwen3.8-27b,True,16384,0,4096,67,True,357732.13,119,16384,16727,16846,0,stop,,1,".......                                                                  [100%]
+7 passed in 0.02s
+"
+S1,1,C,structured,qwen3.8-27b,True,16384,0,4096,68,True,23089.08,434,1047,1101,1535,0,stop,,1,deterministic JSON rubric pass
+C6,2,C,coding,qwen3.8-27b,True,16384,0,4096,69,False,346832.96,145,16384,17291,17436,0,stop,,1,".....F...                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_malformed_events_rejected[events4] ___________________
+
+events = [{'amount': -1, 'kind': 'purchase', 'timestamp': '2026-01-01T00:00:00Z', 'user_id': 'a'}]
+
+    @pytest.mark.parametrize(""events"", [[{""user_id"":""a"",""timestamp"":""bad"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00+00:00"",""amount"":1,""kind"":""purchase""}],[{""user_id"":"""",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":True,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":-1,""kind"":""purchase""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1,""kind"":""other""}],[{""user_id"":""a"",""timestamp"":""2026-01-01T00:00:00Z"",""amount"":1}]])
+    def test_malformed_events_rejected(events):
+>       with pytest.raises(ValueError): summarize(events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c6.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c6.py::test_malformed_events_rejected[events4] - Failed: DID NOT ...
+1 failed, 8 passed in 0.05s
+"
+C5,1,B,coding,qwen3.8-27b,True,4096,0,4096,70,False,16850.61,145,828,975,1120,0,stop,,1,"....FF.                                                                  [100%]
+================================== FAILURES ===================================
+_________________ test_invalid_batch_is_atomic[adjustments3] __________________
+
+adjustments = [{'sku': 'a'}]
+
+    @pytest.mark.parametrize(""adjustments"", [[{""sku"":""x"",""delta"":1}],[{""sku"":""a"",""delta"":True}],[{""sku"":""a"",""delta"":""1""}],[{""sku"":""a""}], [{""sku"":""a"",""delta"":-4},{""sku"":""a"",""delta"":5}]])
+    def test_invalid_batch_is_atomic(adjustments):
+        stock={""a"":3}; before=copy.deepcopy(stock)
+>       with pytest.raises(ValueError): apply_adjustments(stock,adjustments)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_c5.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+stock = {'a': 3}, adjustments = [{'sku': 'a'}]
+
+    def apply_adjustments(stock, adjustments):
+        result = dict(stock)
+    
+        for adj in adjustments:
+            sku = adj[""sku""]
+>           delta = adj[""delta""]
+                    ^^^^^^^^^^^^
+E           KeyError: 'delta'
+
+inventory.py:6: KeyError
+_________________ test_invalid_batch_is_atomic[adjustments4] __________________
+
+adjustments = [{'delta': -4, 'sku': 'a'}, {'delta': 5, 'sku': 'a'}]
+
+    @pytest.mark.parametrize(""adjustments"", [[{""sku"":""x"",""delta"":1}],[{""sku"":""a"",""delta"":True}],[{""sku"":""a"",""delta"":""1""}],[{""sku"":""a""}], [{""sku"":""a"",""delta"":-4},{""sku"":""a"",""delta"":5}]])
+    def test_invalid_batch_is_atomic(adjustments):
+        stock={""a"":3}; before=copy.deepcopy(stock)
+>       with pytest.raises(ValueError): apply_adjustments(stock,adjustments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_c5.py:13: Failed
+=========================== short test summary info ===========================
+FAILED test_c5.py::test_invalid_batch_is_atomic[adjustments3] - KeyError: 'de...
+FAILED test_c5.py::test_invalid_batch_is_atomic[adjustments4] - Failed: DID N...
+2 failed, 5 passed in 0.04s
+"
+R2,1,A,reasoning,qwen3.8-27b,False,,0,4096,71,False,10735.52,312,,695,1007,0,stop,,1,deterministic JSON rubric failure
+R2,1,C,reasoning,qwen3.8-27b,True,16384,0,4096,72,False,81952.43,310,3565,4548,4858,0,stop,,1,deterministic JSON rubric failure

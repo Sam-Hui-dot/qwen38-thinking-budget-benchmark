@@ -1,0 +1,440 @@
+{
+  "phase": "Phase 2 formal experiment",
+  "random_seed": 20260828,
+  "randomization_algorithm": "Python random.Random(seed).shuffle over task-major A/B/C repetition-major Cartesian product",
+  "observation_count": 72,
+  "observations": [
+    {
+      "task_id": "S2",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 1
+    },
+    {
+      "task_id": "R1",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 2
+    },
+    {
+      "task_id": "C4",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 3
+    },
+    {
+      "task_id": "R3",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 4
+    },
+    {
+      "task_id": "C6",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 5
+    },
+    {
+      "task_id": "C3",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 6
+    },
+    {
+      "task_id": "S1",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 7
+    },
+    {
+      "task_id": "R2",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 8
+    },
+    {
+      "task_id": "C5",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 9
+    },
+    {
+      "task_id": "R1",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 10
+    },
+    {
+      "task_id": "R2",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 11
+    },
+    {
+      "task_id": "C2",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 12
+    },
+    {
+      "task_id": "S3",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 13
+    },
+    {
+      "task_id": "C1",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 14
+    },
+    {
+      "task_id": "R3",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 15
+    },
+    {
+      "task_id": "R2",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 16
+    },
+    {
+      "task_id": "C5",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 17
+    },
+    {
+      "task_id": "C2",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 18
+    },
+    {
+      "task_id": "C1",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 19
+    },
+    {
+      "task_id": "R1",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 20
+    },
+    {
+      "task_id": "C6",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 21
+    },
+    {
+      "task_id": "C3",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 22
+    },
+    {
+      "task_id": "S3",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 23
+    },
+    {
+      "task_id": "S1",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 24
+    },
+    {
+      "task_id": "C3",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 25
+    },
+    {
+      "task_id": "S3",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 26
+    },
+    {
+      "task_id": "R3",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 27
+    },
+    {
+      "task_id": "S2",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 28
+    },
+    {
+      "task_id": "C4",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 29
+    },
+    {
+      "task_id": "S3",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 30
+    },
+    {
+      "task_id": "C6",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 31
+    },
+    {
+      "task_id": "S3",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 32
+    },
+    {
+      "task_id": "C1",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 33
+    },
+    {
+      "task_id": "C2",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 34
+    },
+    {
+      "task_id": "S1",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 35
+    },
+    {
+      "task_id": "S1",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 36
+    },
+    {
+      "task_id": "C4",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 37
+    },
+    {
+      "task_id": "C4",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 38
+    },
+    {
+      "task_id": "C6",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 39
+    },
+    {
+      "task_id": "C1",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 40
+    },
+    {
+      "task_id": "R3",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 41
+    },
+    {
+      "task_id": "C2",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 42
+    },
+    {
+      "task_id": "C4",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 43
+    },
+    {
+      "task_id": "C3",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 44
+    },
+    {
+      "task_id": "R3",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 45
+    },
+    {
+      "task_id": "C3",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 46
+    },
+    {
+      "task_id": "S2",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 47
+    },
+    {
+      "task_id": "C5",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 48
+    },
+    {
+      "task_id": "R1",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 49
+    },
+    {
+      "task_id": "C2",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 50
+    },
+    {
+      "task_id": "R2",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 51
+    },
+    {
+      "task_id": "S2",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 52
+    },
+    {
+      "task_id": "C3",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 53
+    },
+    {
+      "task_id": "S1",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 54
+    },
+    {
+      "task_id": "R3",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 55
+    },
+    {
+      "task_id": "C1",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 56
+    },
+    {
+      "task_id": "S2",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 57
+    },
+    {
+      "task_id": "R1",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 58
+    },
+    {
+      "task_id": "S3",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 59
+    },
+    {
+      "task_id": "C2",
+      "condition": "A",
+      "repetition": 2,
+      "execution_index": 60
+    },
+    {
+      "task_id": "R1",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 61
+    },
+    {
+      "task_id": "C4",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 62
+    },
+    {
+      "task_id": "C5",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 63
+    },
+    {
+      "task_id": "C6",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 64
+    },
+    {
+      "task_id": "S2",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 65
+    },
+    {
+      "task_id": "C1",
+      "condition": "B",
+      "repetition": 2,
+      "execution_index": 66
+    },
+    {
+      "task_id": "C5",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 67
+    },
+    {
+      "task_id": "S1",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 68
+    },
+    {
+      "task_id": "C6",
+      "condition": "C",
+      "repetition": 2,
+      "execution_index": 69
+    },
+    {
+      "task_id": "C5",
+      "condition": "B",
+      "repetition": 1,
+      "execution_index": 70
+    },
+    {
+      "task_id": "R2",
+      "condition": "A",
+      "repetition": 1,
+      "execution_index": 71
+    },
+    {
+      "task_id": "R2",
+      "condition": "C",
+      "repetition": 1,
+      "execution_index": 72
+    }
+  ]
+}
