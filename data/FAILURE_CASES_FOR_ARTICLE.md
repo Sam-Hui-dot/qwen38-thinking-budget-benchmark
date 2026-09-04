@@ -1,21 +1,30 @@
-# 文章候选失败案例
+# 失败案例材料：2026-09-04 审计状态
 
-以下案例只依据冻结任务、模型最终答案和 pytest 输出整理；没有使用 LLM Judge，也没有改变原始 success。
+本文件原版本中的 C4/C5 叙述已被后续逐答案有效性审计发现不完整。为避免继续传播过强结论，以根目录 [CORRECTION_NOTICE.md](../CORRECTION_NOTICE.md) 为准。
 
-## 案例一：C4 分页重试与游标环检测
+## C4：不能再称为“明确接口契约失败”
 
-1. **任务要求**：Implement collect(fetch). fetch(cursor) returns {'items': list, 'next': str|None}; retry transient TimeoutError twice per cursor, detect cursor cycles, preserve item order, and raise RuntimeError after retries. 验收要求为：Pass retry, cycle, and order tests.
-2. **不同 Thinking 条件结果**：A 为 0/2；B 为 0/2；C 为 1/2。C 的第 2 次重复通过全部 3 个 pytest，第 1 次重复仍失败。
-3. **失败回答具体错在哪里**：A/rep1 在检测到重复游标 `x` 时抛出 `RuntimeError`，而冻结接口契约要求 cycle 使用 `ValueError`。该实现没有再次请求重复游标，因此问题是异常类型，不是额外 refetch。
-4. **pytest 为什么判失败**：`test_cursor_cycle_detected_without_refetch` 使用 `pytest.raises(ValueError)`，实际得到 `RuntimeError: Cursor cycle detected: x`；该次结果为 2 passed、1 failed。
-5. **更高 Thinking 是否修复**：16K 的 C/rep2 通过，但 C/rep1 仍未抛出预期 `ValueError`。因此是“一次修复、一次未修复”，不能描述为稳定修复。
-6. **案例说明**：更长推理可能帮助覆盖细粒度接口契约，但两次重复不一致；仅看大体算法正确还不足以通过机器验收。
+原稿将 cycle 必须抛 `ValueError` 称为冻结接口契约。实际上，模型收到的题面只要求检测 cursor cycle，没有规定 cycle 异常类型；A 两次与 B 第一次均在再次 fetch 之前检测 cycle 并抛 `RuntimeError`，却因隐藏测试只接受 `ValueError` 而 FAIL。
 
-## 案例二：C5 库存批次的原子性与中间状态
+C4-B-2 仍然是真实逻辑失败：实现以 `cursor=None` 开始，又使用 `while cursor is not None`，导致首次 fetch 根本没有执行。C4-C-1 检测 cycle 后直接 break 而不是报告异常，存在工程设计问题，但题面没有明确指定处理方式。
 
-1. **任务要求**：Implement apply_adjustments(stock, adjustments). Copy input; each adjustment has sku and delta. Reject unknown sku, non-int delta/bool, and any resulting negative stock. All-or-nothing: input unchanged and raise ValueError on invalid batch. 验收要求为：Pass atomicity and type tests.
-2. **不同 Thinking 条件结果**：A 为 2/2；B 为 0/2；C 为 2/2。
-3. **失败回答具体错在哪里**：B/rep1 直接访问 `adj["delta"]`，缺字段时抛出 `KeyError` 而非规定的 `ValueError`；它还在全部调整完成后才检查负库存，使 `-4` 后再 `+5` 的批次逃过“任一步结果不得为负”的规则。
-4. **pytest 为什么判失败**：`test_invalid_batch_is_atomic[adjustments3]` 捕获到 `KeyError: 'delta'`；`adjustments4` 期望 `ValueError` 但模型未抛出。该次结果为 5 passed、2 failed；B/rep2 仍因缺字段异常类型错误而失败。
-5. **更高 Thinking 是否修复**：从 B 到 C，两次重复都由失败变为通过；但 A 本来已是 2/2，因此这不是“Thinking 越多单调越好”的证据。
-6. **案例说明**：中等预算可能产生局部合理但不满足完整异常契约的实现；更高预算在本例修复了问题，但关闭 Thinking 的实现同样全部通过，体现任务级波动和非单调性。
+## C5：原 PASS 也存在漏检
+
+原冻结计数仍是 A=2/2、B=0/2、C=2/2，但不能据此说 A 和 C 的所有实现满足完整库存约束。
+
+C5-A-1、C5-A-2、C5-C-1 会漏掉：
+
+```text
+stock={"a":3}
+adjustments=[{"sku":"a","delta":-2},{"sku":"a","delta":-2}]
+```
+
+三份实现均逐项使用原库存验证，所以两次都看到 `3-2=1`，最后却返回负库存 `-1`。原测试没有覆盖该组合。C5-C-2 使用工作副本逐步更新/验证，不受这个反例影响。
+
+B 两份回答仍有明确错误：缺少 `delta` 时抛 `KeyError`，而题面明确要求无效 batch 抛 `ValueError`；B 第一次另只检查最终库存，漏掉中间负数。
+
+因此 C5 适合说明的不是“Thinking 档位非单调且 A/C 正确”，而是：
+
+> 单个冻结测试集的 PASS 可能掩盖未覆盖的业务边界；比较 Thinking Budget 前，应同时审计 grader 的误拒和漏检。
+
+所有原始 success 保持不变，本文不提供事后改写的正式成绩。
